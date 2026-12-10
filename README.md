@@ -9,6 +9,8 @@ Conversor de moedas em **Java com POO**, para converter real em moeda estrangeir
 
 > **Status:** v1 concluída. O `Main` está pronto, com menu, loop e terminal colorido.
 
+![Terminal colorido do conversor](screenshot-terminal.jpg)
+
 ---
 
 ## 📌 Sobre o projeto
@@ -89,6 +91,7 @@ Cada resultado aparece na cor da sua moeda.
 conversorMoeda/
 ├── README.md
 ├── pom.xml
+├── screenshot-terminal.jpg
 ├── src/
 │   └── main/
 │       └── java/
