@@ -1,13 +1,13 @@
 # 💱 Conversor de Moedas em Java
 
-Conversor de moedas em **Java com POO**, para converter real em moeda estrangeira e moeda estrangeira em real, com precisão para valores em dinheiro.
+Conversor de moedas em **Java com POO**, para converter real em moeda estrangeira e moeda estrangeira em real, com precisão para valores em dinheiro e terminal colorido estilo Wall Street.
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 ![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-000000?style=for-the-badge&logo=intellijidea&logoColor=white)
-![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-concluído-green?style=for-the-badge)
 
-> **Status:** em desenvolvimento. As classes das moedas estão prontas. O `Main` ainda está em construção.
+> **Status:** v1 concluída. O `Main` está pronto, com menu, loop e terminal colorido.
 
 ---
 
@@ -33,6 +33,7 @@ A classe mãe é a `Moeda`. Cada moeda herda dela com `extends` e chama o constr
 
 - `Moeda.java`: guarda `nome`, `símbolo` e `valorCotacao`, com getters
 - `Dolar.java`, `Euro.java`, `Iene.java`, `LibraEsterlina.java` e `Real.java`: cada uma só chama `super` com seu nome, símbolo e cotação
+- `Cores.java`: guarda os códigos ANSI das cores do terminal, com `RESET` para voltar à cor normal
 
 ### Conversão com `BigDecimal`
 
@@ -47,11 +48,13 @@ Valores em dinheiro usam `BigDecimal`, não `double`, para evitar erro de arredo
   converterParaReal(valorEmMoeda)
   ```
 
+A leitura aceita ponto e vírgula: o valor digitado é lido como texto e a vírgula é trocada por ponto antes de virar `BigDecimal`.
+
 ---
 
 ## 🧭 Menu
 
-O menu previsto no `Main` tem 8 opções:
+O menu do `Main` tem 8 opções e repete até a opção `0 - Sair`:
 
 | Opção | Conversão |
 |:-----:|-----------|
@@ -63,6 +66,20 @@ O menu previsto no `Main` tem 8 opções:
 | `6` | Euro para Real |
 | `7` | Libra para Real |
 | `8` | Iene para Real |
+| `0` | Sair |
+
+### 🎨 Cores do terminal
+
+| Elemento | Cor |
+|----------|-----|
+| Título | Amarelo dourado |
+| Dólar | Verde |
+| Euro | Azul |
+| Libra | Roxo |
+| Iene | Vermelho |
+| Sair | Branco |
+
+Cada resultado aparece na cor da sua moeda.
 
 ---
 
@@ -82,7 +99,8 @@ conversorMoeda/
 │               ├── Euro.java
 │               ├── Iene.java
 │               ├── LibraEsterlina.java
-│               └── Real.java
+│               ├── Real.java
+│               └── Cores.java
 └── .gitignore
 ```
 
@@ -94,7 +112,8 @@ conversorMoeda/
 - **Build:** Maven
 - **Entrada e saída:** `java.util.Scanner` e `System.out`
 - **Precisão monetária:** `java.math.BigDecimal` com `RoundingMode.HALF_UP`
-- **Controle de fluxo:** `switch/case`
+- **Controle de fluxo:** `while (true)` com `switch/case` e `return` para sair
+- **Terminal colorido:** códigos ANSI na classe `Cores`
 - **IDE:** IntelliJ IDEA
 
 ---
@@ -118,18 +137,18 @@ mvn compile
 java -cp target/classes Conversor.Main
 ```
 
-> O `Main` ainda está em construção. As classes das moedas já funcionam, mas o menu ainda não faz o loop nem lê o valor a converter.
+Exemplo de teste: opção `1`, cotação `5.40` e valor `270` dão US$ `50,00`. Opção `5`, cotação `5.40` e valor `50` dão R$ `270,00`.
 
 ---
 
-## 🚀 Próximos passos
+## 🚀 O que foi feito
 
 - [x] Classe mãe `Moeda` com `BigDecimal`
 - [x] Subclasses `Dolar`, `Euro`, `Iene`, `LibraEsterlina` e `Real`
-- [ ] Terminar o `Main`: mostrar o menu antes de ler a opção, com loop `do-while`
-- [ ] Ler o valor a converter e chamar `converterDeReal` ou `converterParaReal`
-- [ ] Terminal colorido
-- [ ] Tratar entradas inválidas
+- [x] `Main` com menu antes da leitura da opção, com loop `while (true)`
+- [x] Leitura da cotação e do valor, chamando `converterDeReal` ou `converterParaReal`
+- [x] Terminal colorido com a classe `Cores`
+- [x] Leitura aceitando ponto e vírgula
 
 ---
 
